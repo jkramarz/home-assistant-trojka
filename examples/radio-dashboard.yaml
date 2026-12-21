@@ -1,0 +1,58 @@
+views:
+  - title: Radio
+    path: radio
+    type: panel
+    cards:
+      - type: custom:trojka-radio-player
+        entity: media_player.your_radio
+        stations:
+          - name: Classic FM UK
+            genre: Classical favourites
+            icon: music-clef-treble
+            url: https://ice-sov.musicradio.com/ClassicFMMP3
+            match: classicfm
+          - name: Paradise Mellow
+            genre: Acoustic & soft rock
+            icon: weather-sunset
+            url: https://stream.radioparadise.com/mellow-192
+            match: /mellow-
+          - name: FIP Jazz
+            genre: Jazz & blues
+            icon: saxophone
+            url: https://icecast.radiofrance.fr/fipjazz-midfi.mp3
+            match: fipjazz
+          - name: FIP Groove
+            genre: Soul & funk
+            icon: album
+            url: https://icecast.radiofrance.fr/fipgroove-midfi.mp3
+            match: fipgroove
+          - name: FIP Electro
+            genre: Electronic
+            icon: waveform
+            url: https://icecast.radiofrance.fr/fipelectro-midfi.mp3
+            match: fipelectro
+          - name: Radio 357
+            genre: Music & conversation
+            icon: microphone
+            url: https://stream.radio357.pl
+            match: radio357
+          - name: Radio Nowy Świat
+            genre: Eclectic music
+            icon: earth
+            url: https://stream.nowyswiat.online/mp3
+            match: nowyswiat
+          - name: Trójka
+            genre: Alternative & rock
+            icon: guitar-electric
+            url: https://stream13.polskieradio.pl/pr3/pr3.sdp/playlist.m3u8
+            match: /pr3/
+          - name: Dwójka
+            genre: Classical & culture
+            icon: violin
+            url: https://stream12.polskieradio.pl/pr2/pr2.sdp/playlist.m3u8
+            match: /pr2/
+          - name: Jedynka
+            genre: News & music
+            icon: radio
+            url: https://stream11.polskieradio.pl/pr1/pr1.sdp/playlist.m3u8
+            match: /pr1/

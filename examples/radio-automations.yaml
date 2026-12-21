@@ -1,0 +1,170 @@
+input_text:
+  trojka_switch_session:
+    name: Trójka switch session
+    initial: '-'
+    max: 64
+automation:
+  - alias: Trójka selected broadcasts
+    description: Switch Classic FM to Trójka for selected broadcasts and restore Classic FM when the selection ends.
+    triggers:
+      - trigger: time_pattern
+        minutes: /1
+      - trigger: state
+        entity_id: media_player.your_radio
+        to: playing
+        for: 00:00:05
+      - trigger: state
+        entity_id: sensor.trojka_radio_live
+    conditions:
+      - condition: template
+        value_template: >-
+          {{ has_value('input_text.trojka_switch_session') and (states('input_text.trojka_switch_session') != '-' or (has_value('sensor.trojka_radio_live')
+          and states('sensor.trojka_radio_live')|int(0)>0)) }}
+    actions:
+      - variables:
+          slot: |-
+            {% set t=now() %}{% set d=t.strftime('%Y-%m-%d') %}
+            {% set hm=t.hour*100+t.minute %}{% set ns=namespace(id='-') %}
+            {% set choices=state_attr('sensor.trojka_radio_live','choices') or [] %}
+            {% for row in (state_attr('sensor.trojka_radio_live','days') or {}).get(d,[]) if has_value('sensor.trojka_radio_live') and row[1]<=hm<row[2] and row in choices %}
+            {% set ns.id=d ~ 'T' ~ row[1] ~ 'L' %}{% endfor %}
+            {{ ns.id }}
+          saved: >-
+            {{ states('input_text.trojka_switch_session') }}
+          url: >-
+            {{ state_attr('media_player.your_radio','media_content_id') | string | lower }}
+          title: >-
+            {{ state_attr('media_player.your_radio','media_title') | default('',true) }}
+          playing: >-
+            {{ is_state('media_player.your_radio','playing') }}
+      - variables:
+          wanted: >-
+            {{ slot != '-' }}
+          mine: >-
+            {{ saved[:1] in ['H','M'] and '/pr3/' in url and title == 'Trójka · Ramówka' }}
+          classic: >-
+            {{ 'classicfm' in url }}
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: >-
+                  {{ playing and wanted and classic and saved[1:] != slot }}
+            sequence:
+              - action: media_player.play_media
+                target:
+                  entity_id: media_player.your_radio
+                data:
+                  media_content_id: https://stream13.polskieradio.pl/pr3/pr3.sdp/playlist.m3u8
+                  media_content_type: application/vnd.apple.mpegurl
+                  extra:
+                    metadata:
+                      metadataType: 0
+                      title: Trójka · Ramówka
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.trojka_switch_session
+                data:
+                  value: >-
+                    {{ "M" ~ slot }}
+          - conditions:
+              - condition: template
+                value_template: >-
+                  {{ playing and mine and not wanted }}
+            sequence:
+              - action: media_player.play_media
+                target:
+                  entity_id: media_player.your_radio
+                data:
+                  media_content_id: https://ice-sov.musicradio.com/ClassicFMMP3
+                  media_content_type: audio/mpeg
+                  extra:
+                    metadata:
+                      metadataType: 0
+                      title: Classic FM UK
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.trojka_switch_session
+                data:
+                  value: '-'
+          - conditions:
+              - condition: template
+                value_template: >-
+                  {{ playing and mine and wanted and saved[1:] != slot }}
+            sequence:
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.trojka_switch_session
+                data:
+                  value: >-
+                    {{ saved[0] ~ slot }}
+          - conditions:
+              - condition: template
+                value_template: >-
+                  {{ saved != '-' and not (saved == 'X' ~ slot and wanted) and (not mine or not playing) and states('media_player.your_radio')
+                  not in ['buffering','unavailable','unknown'] }}
+            sequence:
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.trojka_switch_session
+                data:
+                  value: >-
+                    {{ 'X' ~ slot if wanted and saved[1:] == slot else '-' }}
+    mode: single
+    max_exceeded: silent
+    id: trojka_selected_broadcasts
+  - alias: Trójka evening shutoff
+    description: Stop the radio at 23:00 unless it is playing a selected Trójka broadcast.
+    triggers:
+      - at: '23:00:00'
+        trigger: time
+    conditions:
+      - condition: template
+        value_template: |-
+          {% set t=now() %}{% set d=t.strftime('%Y-%m-%d') %}
+          {% set hm=t.hour*100+t.minute %}{% set ns=namespace(id='-') %}
+          {% set choices=state_attr('sensor.trojka_radio_live','choices') or [] %}
+          {% for row in (state_attr('sensor.trojka_radio_live','days') or {}).get(d,[]) if has_value('sensor.trojka_radio_live') and row[1]<=hm<row[2] and row in choices %}
+          {% set ns.id=d ~ 'T' ~ row[1] ~ 'L' %}{% endfor %}
+          {% set p='media_player.your_radio' %}
+          {% set url=state_attr(p,'media_content_id')|string|lower %}
+          {% set title=state_attr(p,'media_title')|string|lower %}
+          {% set trojka='/pr3/' in url or 'trójka' in title or 'trojka' in title %}
+          {{ not (ns.id != '-' and states(p) in ['playing','buffering'] and trojka) }}
+    actions:
+      - metadata: {}
+        data: {}
+        action: media_player.media_stop
+        target:
+          entity_id: media_player.your_radio
+    mode: single
+    id: trojka_evening_shutoff
+  - alias: Trójka start Classic FM
+    description: Start Classic FM at 08:00 on weekdays and 09:00 on weekends.
+    triggers:
+      - trigger: time
+        at: 08:00:00
+        weekday:
+          - mon
+          - tue
+          - wed
+          - thu
+          - fri
+      - trigger: time
+        at: 09:00:00
+        weekday:
+          - sat
+          - sun
+    conditions: []
+    actions:
+      - action: media_player.play_media
+        target:
+          entity_id: media_player.your_radio
+        data:
+          media_content_id: https://ice-sov.musicradio.com/ClassicFMMP3
+          media_content_type: audio/mpeg
+          extra:
+            metadata:
+              metadataType: 0
+              title: Classic FM UK
+    mode: single
+    id: trojka_start_classic_fm
