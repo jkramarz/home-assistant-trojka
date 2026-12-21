@@ -4,7 +4,7 @@ Browse the live Polskie Radio Trójka schedule and choose which broadcasts shoul
 
 ## Install the integration
 
-1. Download this repository or clone it with `git clone git@github.com:jkramarz/home-assistant-trojka.git`.
+1. [Download the ZIP](https://github.com/jkramarz/home-assistant-trojka/archive/refs/heads/master.zip) and extract it, or clone the public repository with `git clone https://github.com/jkramarz/home-assistant-trojka.git`.
 2. Copy `custom_components/trojka_radio` into `/config/custom_components/` on your Home Assistant host. The manifest should be at `/config/custom_components/trojka_radio/manifest.json`.
 3. Restart Home Assistant. Go to **Settings → Devices & services → Add integration** and search for **Trójka Radio**.
 4. Enter your own OnNetwork API key with access to the schedule endpoint. The setup form validates the key against today's schedule. To replace it later, use **Reconfigure** on the integration.
