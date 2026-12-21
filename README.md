@@ -4,12 +4,27 @@ Browse the live Polskie Radio Trójka schedule and choose which broadcasts shoul
 
 ## Install the integration
 
+### HACS custom repository
+
+1. Open **HACS** in Home Assistant and select **⋮ → Custom repositories**.
+2. Enter `https://github.com/jkramarz/home-assistant-trojka` as the repository URL, select **Integration** as the type, and click **Add**.
+3. Open **Trójka Radio** in HACS and click **Download**. Select the default branch if HACS asks for a version.
+4. Restart Home Assistant, then follow the setup steps below. [HACS custom repository guide](https://www.hacs.xyz/docs/faq/custom_repositories/)
+
+### Manual installation
+
 1. [Download the ZIP](https://github.com/jkramarz/home-assistant-trojka/archive/refs/heads/master.zip) and extract it, or clone the public repository with `git clone https://github.com/jkramarz/home-assistant-trojka.git`.
 2. Copy `custom_components/trojka_radio` into `/config/custom_components/` on your Home Assistant host. The manifest should be at `/config/custom_components/trojka_radio/manifest.json`.
-3. Restart Home Assistant. Go to **Settings → Devices & services → Add integration** and search for **Trójka Radio**.
-4. Enter your own OnNetwork API key with access to the schedule endpoint. The setup form validates the key against today's schedule. To replace it later, use **Reconfigure** on the integration.
+3. Restart Home Assistant.
+
+### Set up Trójka Radio
+
+1. Go to **Settings → Devices & services → Add integration** and search for **Trójka Radio**.
+2. Enter your own OnNetwork API key with access to the schedule endpoint. The setup form validates the key against today's schedule. To replace it later, use **Reconfigure** on the integration.
 
 The integration creates a calendar, typically `calendar.trojka_ramowka`, and a schedule sensor, typically `sensor.trojka_radio_live`. Check the integration's entity list for the IDs assigned on your installation. The calendar works independently of the examples below.
+
+HACS installs the integration files. Follow the sections below if you also want the Radio dashboard or playback automations.
 
 ## Install the example Radio dashboard
 

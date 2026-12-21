@@ -1,11 +1,12 @@
 {
   "domain": "trojka_radio",
   "name": "Trójka Radio",
-  "codeowners": [],
+  "codeowners": ["@jkramarz"],
   "config_flow": true,
-  "documentation": "https://trojka.polskieradio.pl/ramowka",
+  "documentation": "https://github.com/jkramarz/home-assistant-trojka",
   "integration_type": "service",
   "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/jkramarz/home-assistant-trojka/issues",
   "requirements": [],
   "single_config_entry": true,
   "version": "1.0.0"
