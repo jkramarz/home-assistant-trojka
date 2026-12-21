@@ -1,0 +1,13 @@
+select_broadcast:
+  name: Select broadcast
+  description: Change a recurring broadcast selection in the live Trójka calendar.
+  fields:
+    broadcast:
+      required: true
+      example: '[0, 1905, 2000, "Aksamit"]'
+      selector:
+        object:
+    enabled:
+      required: true
+      selector:
+        boolean:

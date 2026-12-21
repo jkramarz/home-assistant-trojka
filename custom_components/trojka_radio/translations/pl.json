@@ -1,0 +1,36 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Trójka Radio",
+        "description": "Podaj klucz API OnNetwork z dostępem do ramówki.",
+        "data": {
+          "api_key": "Klucz API"
+        }
+      },
+      "reconfigure": {
+        "title": "Trójka Radio",
+        "description": "Podaj klucz API OnNetwork z dostępem do ramówki.",
+        "data": {
+          "api_key": "Klucz API"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Trójka Radio",
+        "description": "Podaj klucz API OnNetwork z dostępem do ramówki.",
+        "data": {
+          "api_key": "Klucz API"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Nieprawidłowy klucz lub brak dostępu.",
+      "cannot_connect": "Nie udało się pobrać ramówki."
+    },
+    "abort": {
+      "already_configured": "Ramówka jest już skonfigurowana.",
+      "reauth_successful": "Klucz zmieniony.",
+      "reconfigure_successful": "Klucz zmieniony."
+    }
+  }
+}

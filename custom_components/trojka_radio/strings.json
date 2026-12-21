@@ -1,0 +1,36 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Trójka Radio",
+        "description": "Enter your OnNetwork key with schedule access.",
+        "data": {
+          "api_key": "API key"
+        }
+      },
+      "reconfigure": {
+        "title": "Trójka Radio",
+        "description": "Enter your OnNetwork key with schedule access.",
+        "data": {
+          "api_key": "API key"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Trójka Radio",
+        "description": "Enter your OnNetwork key with schedule access.",
+        "data": {
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid key or access denied.",
+      "cannot_connect": "Could not load the schedule."
+    },
+    "abort": {
+      "already_configured": "The calendar is already configured.",
+      "reauth_successful": "Key updated.",
+      "reconfigure_successful": "Key updated."
+    }
+  }
+}
