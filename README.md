@@ -6,6 +6,10 @@ Browse the live Polskie Radio Trójka schedule and choose which broadcasts shoul
 
 ### HACS custom repository
 
+[![Install Trójka Radio with HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jkramarz&repository=home-assistant-trojka&category=integration)
+
+Use the button to open the repository in HACS, then choose **Download** and restart Home Assistant. If you prefer to add it by URL, follow these steps.
+
 1. Open **HACS** in Home Assistant and select **⋮ → Custom repositories**.
 2. Enter `https://github.com/jkramarz/home-assistant-trojka` as the repository URL, select **Integration** as the type, and click **Add**.
 3. Open **Trójka Radio** in HACS and click **Download**. Select the default branch if HACS asks for a version.
